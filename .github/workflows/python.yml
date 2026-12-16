@@ -33,7 +33,9 @@ jobs:
       run: uv run ruff check main_demo.py --exit-zero
       
     - name: Generate Docs
-      run: uv run pdoc src/ -o ./docs-output 
+      env:
+        PYTHONPATH: .
+      run: uv run --with pdoc pdoc src -o ./docs-output
 
     - name: Upload Artifact
       uses: actions/upload-pages-artifact@v3
