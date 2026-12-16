@@ -42,8 +42,22 @@ Highlights
 - Clean separation between data schema and business rules.
 - Ready for automatic API documentation with ``pdoc``.
 
+Args:
+----
+    year (int): The year for which to calculate the balance.
+
+Returns:
+-------
+    float: The annual balance.
+
+Example:
+----
+    >>> manager = Manager()
+    >>> manager.calculate_annual_balance(year=2023)
+
 Authors
 ------
 Łukasz Kułacz - initial implementation, testing, documentation
+Mikołaj Kortus - testing, documentation
 
 """

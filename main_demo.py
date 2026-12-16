@@ -34,21 +34,18 @@ def classify_voltage(voltage):
 
 
 def run_analysis(data):
-    """Oblicza średnią dla każdej kategorii i zlicza wystąpienia.
-    UWAGA: W tej funkcji znajduje się błąd logiczny.
-    """
+    """Oblicza średnią dla każdej kategorii i zlicza wystąpienia."""
     results = {
-        "All": {"sum": 0, "count": 0},
-        "Low": {"sum": 0, "count": 0},
-        "Medium": {"sum": 0, "count": 0},
-        "High": {"sum": 0, "count": 0},
+        "All": {"sum": 0.0, "count": 0},
+        "Low": {"sum": 0.0, "count": 0},
+        "Medium": {"sum": 0.0, "count": 0},
+        "High": {"sum": 0.0, "count": 0},
     }
 
-    for i in range(len(data) - 1):
-        val = data[i]
+    for val in data:  # Poprawka 1: iteracja po wszystkich elementach listy
         category = classify_voltage(val)
 
-        results[category]["sum"] = val
+        results[category]["sum"] += val  # Poprawka 2: dodawanie (+=) zamiast nadpisywania (=)
         results[category]["count"] += 1
 
         results["All"]["sum"] += val
@@ -62,7 +59,6 @@ def run_analysis(data):
             final_report[cat] = 0.0
 
     return final_report
-
 
 def main() -> None:
     print("--- Rozpoczynanie analizy danych napięcia ---")
